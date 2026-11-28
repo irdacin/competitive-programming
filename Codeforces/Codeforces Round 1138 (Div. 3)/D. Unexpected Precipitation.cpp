@@ -73,10 +73,12 @@ void solve() {
   vec<int> x(n), y(n); cin >> x >> y;
 
   vvec<int> dp(n, 2, -1);
+  vvec<bool> vis(n, 2);
   auto func = [&](auto func, int i, bool sunny) {
     if(i == n) return 0LL;
 
-    if(dp[i][sunny] != -1) return dp[i][sunny];
+    if(vis[i][sunny]) return dp[i][sunny];
+    vis[i][sunny] = true;
 
     int buy = func(func, i + 1, sunny) + (sunny ? x[i] - y[i] : y[i] - x[i]);
     int skip = func(func, i + 1, sunny ^ 1);
