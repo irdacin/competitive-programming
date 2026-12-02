@@ -22,7 +22,7 @@ struct SegmentTree {
   }
 
   template <typename U>
-  int new_root(const vec<typename U>& a) {
+  int new_root(const vec<U>& a) {
     l0 = 0, r0 = len(a);
     auto build = [&](auto&& build, int l, int r) -> int {
       if(l == r) return -1;
