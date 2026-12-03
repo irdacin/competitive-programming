@@ -51,7 +51,7 @@ template <typename T> istream& operator>>(istream& is, vector<T>& _v) {
   for (auto& _x : _v) { is >> _x; } return is;
 }
 template <typename T> ostream& operator<<(ostream& os, const vector<T>& _v) {
-  bool _f = 0; for (const auto& _x : _v) { os << (_f ? " | " : (_f = 1, "")) << _x; } return os;
+  bool _f = 0; for (const auto& _x : _v) { os << (_f ? " " : (_f = 1, "")) << _x; } return os;
 }
 
 using pii = pair<int, int>;
